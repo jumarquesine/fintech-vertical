@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fintech Vertical · CI&T</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#000050;--navy2:#242459;--navy3:#393973;
+  --orange:#FA5A50;--orange2:#FA8982;
+  --coral-dark:#D94A41;--deep-red:#690037;--soft-pink:#FAB9FF;--light-blue:#B4DCFA;
+  --white:#ffffff;--bg:#F5F5FA;--bg2:#EEEEF5;
+  --border:#D8D8E8;--text:#000050;--muted:#6B6B99;
+  --green:#000050;--blue:#242459;--gray:#8CB3D9;--amber:#690037;--red:#FA5A50;--purple:#690037;
+  --font:'DM Sans',-apple-system,'Segoe UI',system-ui,sans-serif;
+  --shadow:0 1px 3px rgba(0,0,80,.07),0 4px 12px rgba(0,0,80,.05);
+  --shadow-lg:0 8px 24px rgba(0,0,80,.11),0 2px 6px rgba(0,0,80,.07);
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+
+/* ── HEADER ── */
+.site-header{position:sticky;top:0;z-index:100;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.header-inner{max-width:1300px;margin:0 auto;padding:0 32px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo-block{display:flex;align-items:center;gap:12px}
+.logo-mark{width:32px;height:32px;background:transparent;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
+.logo-mark .lm-circle{width:18px;height:18px;border-radius:50%;background:var(--soft-pink);position:absolute;left:0;top:4px}
+.logo-mark .lm-half{width:14px;height:7px;border-radius:0 0 7px 7px;background:var(--deep-red);position:absolute;right:0;bottom:4px}
+.logo-text{color:#fff;font-size:1rem;font-weight:600;letter-spacing:-.2px}
+.logo-text span{color:rgba(255,255,255,.45);font-weight:400;margin-left:6px;font-size:.85rem}
+.header-nav{display:flex;align-items:center;gap:4px}
+.nav-link{color:rgba(255,255,255,.6);text-decoration:none;padding:6px 14px;border-radius:6px;font-size:.82rem;font-weight:500;transition:.15s;cursor:pointer;border:none;background:none}
+.nav-link:hover,.nav-link.active{color:#fff;background:rgba(255,255,255,.1)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.btn-sm{padding:7px 14px;border-radius:6px;font-size:.8rem;font-weight:600;cursor:pointer;border:none;transition:.15s}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-primary:hover{background:var(--orange2)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.18)}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,#FA5A50 0%,#D94A41 55%,#A63832 100%);color:#fff;padding:40px 32px 36px;position:relative;overflow:hidden}
+.hero-inner{max-width:1300px;margin:0 auto;position:relative;z-index:1}
+/* CI&T geometric decorative shapes on coral */
+.hero-shape{position:absolute;pointer-events:none}
+.hero-shape-1{width:140px;height:140px;background:#fff;border-radius:50%;top:-50px;right:220px;opacity:.08}
+.hero-shape-2{width:90px;height:45px;background:var(--navy);border-radius:0 0 45px 45px;top:50px;right:160px;opacity:.15}
+.hero-shape-3{width:70px;height:70px;background:var(--light-blue);transform:rotate(45deg);bottom:-20px;right:70px;opacity:.18}
+.hero-shape-4{width:50px;height:25px;background:#fff;border-radius:25px 25px 0 0;bottom:20px;right:280px;opacity:.12}
+.hero h1{font-size:2rem;font-weight:700;letter-spacing:-.5px;margin-bottom:6px}
+.hero p{color:rgba(255,255,255,.55);font-size:.9rem;margin-bottom:28px}
+.hero-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;max-width:700px}
+.hero-stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 18px}
+.hero-stat .n{font-size:1.8rem;font-weight:700;line-height:1}
+.hero-stat .n.green{color:#B4DCFA}
+.hero-stat .n.blue{color:#FA5A50}
+.hero-stat .n.gray{color:rgba(255,255,255,.45)}
+.hero-stat .n.amber{color:#FAB9FF}
+.hero-stat .lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(255,255,255,.45);margin-top:4px}
+
+/* ── MAIN ── */
+.main{max-width:1300px;margin:0 auto;padding:40px 32px}
+
+/* ── SECTION HEADER ── */
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:16px}
+.section-title{font-size:1.1rem;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:10px}
+.section-title .dot{width:4px;height:20px;background:var(--orange);border-radius:2px;flex-shrink:0}
+.section-title{font-size:1.1rem;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:10px;font-family:var(--font);letter-spacing:-.3px}
+.section-subtitle{font-size:.8rem;color:var(--muted);margin-top:2px}
+
+/* ── IN PROGRESS WIDGET ── */
+.inprogress-widget{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:40px;box-shadow:var(--shadow)}
+.widget-panels{display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:700px){.widget-panels{grid-template-columns:1fr}}
+.widget-panel{padding:24px 28px}
+.widget-panel+.widget-panel{border-left:1px solid var(--border)}
+.widget-panel-title{display:flex;align-items:center;gap:8px;margin-bottom:20px}
+.panel-accent{width:3px;height:16px;border-radius:2px;flex-shrink:0}
+.panel-accent.blue{background:#000050}
+.panel-accent.red{background:#FA5A50}
+.widget-panel-title span{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.widget-metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.w-metric{padding:14px;background:var(--bg);border-radius:8px}
+.w-metric .lbl{font-size:.7rem;color:var(--muted);margin-bottom:4px}
+.w-metric .val{font-size:1.6rem;font-weight:700;color:var(--text);line-height:1}
+.w-metric .val.green{color:#000050}
+.w-metric .val.blue{color:#FA5A50}
+.w-metric .val.amber{color:#690037}
+.w-metric .val.gray{color:#8CB3D9}
+.widget-cta{padding:12px 28px;background:var(--bg2);border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.btn-view-all{font-size:.8rem;font-weight:600;color:var(--orange);background:none;border:none;cursor:pointer;padding:0}
+.btn-view-all:hover{text-decoration:underline}
+
+/* ── CLIENTS GRID ── */
+.clients-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-bottom:40px}
+.client-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:20px;cursor:pointer;transition:.18s;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.client-card:hover{border-color:#a5b4d0;box-shadow:var(--shadow-lg);transform:translateY(-1px)}
+.client-card.no-data{opacity:.55;cursor:default}
+.client-card.no-data:hover{transform:none;box-shadow:var(--shadow)}
+.client-logo-wrap{width:48px;height:48px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:12px;background:var(--bg2);flex-shrink:0}
+.client-logo-wrap img{width:100%;height:100%;object-fit:contain}
+.client-logo-initials{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:#fff;margin-bottom:12px;flex-shrink:0}
+.client-card h3{font-size:.9rem;font-weight:700;color:var(--navy);margin-bottom:6px;line-height:1.3}
+.client-status-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.client-no-vagas{font-size:.75rem;color:var(--muted);font-style:italic;margin-top:4px}
+.client-open-badge{background:#B4DCFA;color:#000050;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:20px}
+.client-closed-badge{background:#000050;color:#fff;font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:20px}
+.client-canceled-badge{background:#EEEEF5;color:#6B6B99;font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:20px}
+.client-arrow{position:absolute;bottom:14px;right:14px;color:var(--border);font-size:16px;transition:.18s}
+.client-card:hover .client-arrow{color:var(--orange)}
+
+/* ── PEOPLE GRID ── */
+.people-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:40px}
+.person-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;box-shadow:var(--shadow)}
+.person-avatar{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;color:#fff}
+.person-name{font-size:.9rem;font-weight:600;color:var(--navy);margin-bottom:3px}
+.person-role{font-size:.75rem;color:var(--muted)}
+.person-tag{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:20px;font-size:.68rem;font-weight:600}
+.person-tag.focal{background:#FAB9FF;color:#690037}
+.person-tag.leader{background:#000050;color:#fff}
+.person-tag.lead{background:#FAB9FF;color:#690037}
+.person-tag.bp{background:#B4DCFA;color:#000050}
+.person-tag.exec{background:#FA5A50;color:#fff}
+.person-tag.mb{background:#FAB9FF;color:#690037}
+.person-tag.tc{background:#242459;color:#fff}
+.person-tag.go{background:#8CB3D9;color:#000050}
+/* People subsection headers */
+.people-section-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:24px 0 10px;padding-left:4px;border-top:1px solid var(--border);padding-top:20px}
+.people-section-label:first-child{margin-top:0;border-top:none;padding-top:0}
+
+/* ── KPIs GRID ── */
+.kpis-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:40px}
+.kpi-tile{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:20px;box-shadow:var(--shadow)}
+.kpi-tile .kpi-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:16px}
+.kpi-tile .kpi-name{font-size:.85rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+.kpi-tile .kpi-desc{font-size:.75rem;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.kpi-tile .kpi-value{font-size:1.5rem;font-weight:700;color:var(--text)}
+.kpi-tile .kpi-target{font-size:.72rem;color:var(--muted);margin-top:2px}
+.kpi-tile .kpi-bar{height:4px;background:var(--border);border-radius:2px;margin-top:12px;overflow:hidden}
+.kpi-tile .kpi-bar-fill{height:100%;border-radius:2px;transition:.6s}
+.kpi-wip{font-size:.75rem;color:var(--muted);font-style:italic;margin-top:8px;padding:6px 10px;background:var(--bg2);border-radius:6px}
+
+/* ── UPLOAD PILL ── */
+.upload-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 12px 4px 4px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:.15s}
+.upload-pill:hover{background:rgba(255,255,255,.18)}
+.upload-pill .icon{background:var(--orange);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;flex-shrink:0}
+.upload-pill span{font-size:.75rem;color:rgba(255,255,255,.8)}
+#file-input{display:none}
+
+/* ── MODAL ── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,80,.6);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:.2s}
+.modal-bg.open{opacity:1;pointer-events:all}
+.modal{background:var(--white);border-radius:16px;width:100%;max-width:780px;max-height:88vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-lg);transform:translateY(10px);transition:.2s}
+.modal-bg.open .modal{transform:translateY(0)}
+.modal-header{padding:22px 28px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px}
+.modal-logo{width:44px;height:44px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.modal-logo img{width:100%;height:100%;object-fit:contain}
+.modal-title h2{font-size:1.1rem;font-weight:700;color:var(--navy)}
+.modal-title p{font-size:.78rem;color:var(--muted);margin-top:2px}
+.modal-close{margin-left:auto;background:var(--bg2);border:1px solid var(--border);border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:var(--muted);flex-shrink:0}
+.modal-close:hover{background:var(--border)}
+.modal-body{padding:22px 28px;overflow-y:auto;flex:1}
+.modal-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-bottom:20px}
+.modal-stat{background:var(--bg2);border-radius:8px;padding:12px 14px}
+.modal-stat .n{font-size:1.4rem;font-weight:700;line-height:1}
+.modal-stat .l{font-size:.7rem;color:var(--muted);margin-top:3px}
+.modal-vagas-title{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:10px}
+.modal-table{width:100%;border-collapse:collapse;font-size:.8rem}
+.modal-table th{text-align:left;padding:7px 10px;background:var(--bg2);color:var(--muted);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.modal-table th:first-child{border-radius:6px 0 0 6px}
+.modal-table th:last-child{border-radius:0 6px 6px 0}
+.modal-table td{padding:8px 10px;border-bottom:1px solid var(--border)}
+.modal-table tr:last-child td{border-bottom:none}
+.modal-table tr:hover td{background:#F5F5FA}
+
+/* ── STATUS BADGES — CI&T palette only ── */
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:.68rem;font-weight:600}
+.badge.Open{background:#B4DCFA;color:#000050}
+.badge.Closed{background:#000050;color:#fff}
+.badge.Canceled{background:#EEEEF5;color:#6B6B99}
+.badge.on-hold{background:#FAB9FF;color:#690037}
+.badge.in-offer{background:#FA5A50;color:#fff}
+
+/* ── FOOTER ── */
+.site-footer{background:var(--navy);color:rgba(255,255,255,.4);text-align:center;padding:16px 32px;font-size:.75rem;margin-top:32px}
+.site-footer strong{color:rgba(255,255,255,.7)}
+
+/* ── UTILS ── */
+.separator{height:1px;background:var(--border);margin:36px 0}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-block">
+      <div class="logo-mark"><div class="lm-circle"></div><div class="lm-half"></div></div>
+      <div class="logo-text">Fintech Vertical <span>BFS &amp; FinTech/MTG</span></div>
+    </div>
+    <nav class="header-nav">
+      <button class="nav-link active" onclick="scrollTo('sec-inprogress')">In Progress</button>
+      <button class="nav-link" onclick="scrollTo('sec-clients')">Clients</button>
+      <button class="nav-link" onclick="scrollTo('sec-people')">Our People</button>
+      <button class="nav-link" onclick="scrollTo('sec-kpis')">Our KPIs</button>
+    </nav>
+    <div class="header-actions">
+      <span id="last-updated-mini" style="font-size:.72rem;color:rgba(255,255,255,.35)"></span>
+      <label class="upload-pill" for="file-input" title="Upload new CSV">
+        <span class="icon">↑</span>
+        <span>Update data</span>
+      </label>
+      <input type="file" id="file-input" accept=".csv" onchange="handleCSV(this)">
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-shape hero-shape-1"></div>
+  <div class="hero-shape hero-shape-2"></div>
+  <div class="hero-shape hero-shape-3"></div>
+  <div class="hero-shape hero-shape-4"></div>
+  <div class="hero-inner">
+    <h1>BFS &amp; FinTech/MTG Vertical</h1>
+    <p id="hero-sub">18 accounts · Mariana Oshika · Amanda Gonçalves &amp; Julia Rocha · Borealis + Centelha Alliances</p>
+  </div>
+</div>
+
+<main class="main">
+
+  <!-- EM ANDAMENTO -->
+  <div id="sec-inprogress" style="scroll-margin-top:72px">
+    <div class="section-head">
+      <div>
+        <div class="section-title"><div class="dot"></div>In Progress</div>
+        <div class="section-subtitle" id="inprogress-sub">Open positions and closing history</div>
+      </div>
+      <button class="btn-view-all" onclick="openAllPositions()">View all positions →</button>
+    </div>
+    <div class="inprogress-widget">
+      <div class="widget-panels">
+        <div class="widget-panel">
+          <div class="widget-panel-title">
+            <div class="panel-accent blue"></div>
+            <span>Open Positions Now</span>
+          </div>
+          <div class="widget-metrics" id="widget-open"></div>
+        </div>
+        <div class="widget-panel">
+          <div class="widget-panel-title">
+            <div class="panel-accent red"></div>
+            <span>Closed Positions</span>
+          </div>
+          <div class="widget-metrics" id="widget-closed"></div>
+        </div>
+      </div>
+      <div class="widget-cta">
+        <span id="widget-footer-text">Data from the most recently loaded CSV</span>
+        <button class="btn-view-all" onclick="openAllPositions()">Full details →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLIENTS -->
+  <div id="sec-clients" style="scroll-margin-top:72px">
+    <div class="section-head">
+      <div>
+        <div class="section-title"><div class="dot"></div>Our Clients</div>
+        <div class="section-subtitle">18 accounts in the vertical — click to view details and open positions</div>
+      </div>
+    </div>
+    <div class="clients-grid" id="clients-grid"></div>
+  </div>
+
+  <!-- PEOPLE -->
+  <div id="sec-people" style="scroll-margin-top:72px">
+    <div class="section-head">
+      <div>
+        <div class="section-title"><div class="dot"></div>Our People</div>
+        <div class="section-subtitle">Executive leadership, Talent Attracting and Business Partners of the vertical</div>
+      </div>
+    </div>
+    <div id="people-grid"></div>
+  </div>
+
+  <!-- KPIs -->
+  <div id="sec-kpis" style="scroll-margin-top:72px">
+    <div class="section-head">
+      <div>
+        <div class="section-title"><div class="dot"></div>Our KPIs</div>
+        <div class="section-subtitle">Metrics and targets — definition in progress</div>
+      </div>
+    </div>
+    <div class="kpis-grid" id="kpis-grid"></div>
+  </div>
+
+</main>
+
+<!-- ALL POSITIONS MODAL -->
+<div class="modal-bg" id="modal-all" onclick="closeAllPositions(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div style="font-size:1.05rem;font-weight:700;color:var(--navy)">All Positions</div>
+        <div style="font-size:.78rem;color:var(--muted)" id="modal-all-count"></div>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <select id="ma-client" onchange="filterAll()" style="padding:5px 10px;border:1px solid var(--border);border-radius:6px;font-size:.8rem;background:#fff">
+          <option value="">All clients</option>
+        </select>
+        <select id="ma-status" onchange="filterAll()" style="padding:5px 10px;border:1px solid var(--border);border-radius:6px;font-size:.8rem;background:#fff">
+          <option value="">All statuses</option>
+          <option value="Open">Open</option>
+          <option value="Closed">Closed</option>
+          <option value="Canceled">Canceled</option>
+        </select>
+        <button class="modal-close" onclick="closeAllPositions()">✕</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <table class="modal-table" id="modal-all-table">
+        <thead><tr>
+          <th>Req</th><th>Position</th><th>Client</th><th>Status</th>
+          <th>Role</th><th>Recruiter</th><th>Opened</th><th>Aging</th>
+        </tr></thead>
+        <tbody id="modal-all-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- CLIENT DETAIL MODAL -->
+<div class="modal-bg" id="modal-client" onclick="closeClientModal(event)">
+  <div class="modal">
+    <div class="modal-header" id="modal-client-header"></div>
+    <div class="modal-body" id="modal-client-body"></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <strong>CI&amp;T · BFS &amp; FinTech/MTG Vertical</strong> · Talent Attracting · Mariana Oshika · Amanda Gonçalves &amp; Julia Rocha · 2027
+</footer>
+
+<script>
+// ════════════════════════════════════
+// DATA
+// ════════════════════════════════════
+const ALL_CLIENTS_META = [{"name": "Guild"}, {"name": "Vanguard"}, {"name": "Prudential"}, {"name": "CMG"}, {"name": "Invesco"}, {"name": "Pumpkin.care"}, {"name": "HubSpot"}, {"name": "Siemens"}, {"name": "Grayscale"}, {"name": "Equity Resources"}, {"name": "SpyCloud"}, {"name": "TechnipFMC"}, {"name": "Populus"}, {"name": "Covius"}, {"name": "Inter – Mexico"}, {"name": "Starwake"}, {"name": "CV Holdings"}, {"name": "Lendevity"}];
+const EMBEDDED_DATA = [{"req":"23517","name":"Sr. AEM Fullstack [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"Adobe AEM","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"22/07/2025","closedDate":"","startDate":"","aging":"216","reason":"Growth","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"04/08/2025","remainingDays":"-234"},{"req":"26705","name":"Senior Data Engineer  [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Data Developer","technologies":"Python","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"30/12/2025","closedDate":"08/07/2026","startDate":"20/07/2026","aging":"351","reason":"Growth","location":"Brazil","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"26/01/2026","remainingDays":"-325"},{"req":"26875","name":"Equity Resources - Principal Architect","client":"Equity Resources","alliance":"Borealis Alliance","status":"Canceled","role":"Data Architect","technologies":"Cloud Azure","seniority":"5 - Master / Manager","recruiter":"Laura Ortiz","createdDate":"09/01/2026","closedDate":"","startDate":"","aging":"60","reason":"Growth","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"13/02/2026","remainingDays":"-41"},{"req":"26984","name":"AI Solutions Architect [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Systems Architect","technologies":"LLMs","seniority":"5 - Master / Manager","recruiter":"Amanda Gonçalves Alves","createdDate":"15/01/2026","closedDate":"","startDate":"","aging":"54","reason":"Replacement","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"09/02/2026","remainingDays":"-45"},{"req":"26994","name":"System Architect, Malvern-USA [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Cloud AWS","seniority":"5 - Master / Manager","recruiter":"Amanda Gonçalves Alves","createdDate":"15/01/2026","closedDate":"","startDate":"","aging":"48","reason":"Growth","location":"Philadelphia, PA","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"Yes","hasFinalInterview":"","blockCategory":"Process - Block mobilidade interna","ttfBD":"23/02/2026","remainingDays":"-9"},{"req":"27017","name":"React Native Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"React Native","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"16/01/2026","closedDate":"","startDate":"","aging":"53","reason":"Growth","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"16/02/2026","remainingDays":"-38"},{"req":"27368","name":"Senior Android Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Android- Kotlin","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"03/02/2026","closedDate":"","startDate":"","aging":"31","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"15/02/2026","remainingDays":"-39"},{"req":"27394","name":"Sr. Fullstack Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"React","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"03/02/2026","closedDate":"","startDate":"","aging":"35","reason":"Replacement","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"10/02/2026","remainingDays":"-44"},{"req":"27471","name":"Sr. Fullstack Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"React","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"06/02/2026","closedDate":"","startDate":"","aging":"20","reason":"Replacement","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"09/02/2026","remainingDays":"-17"},{"req":"27714","name":"Senior BFF Developer NodeJS [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"NodeJs","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"21/02/2026","closedDate":"","startDate":"","aging":"298","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"Yes","hasFinalInterview":"Yes","blockCategory":"","ttfBD":"02/03/2026","remainingDays":"-290"},{"req":"27728","name":"Mid Level iOS Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"iOS- Swift","seniority":"3 - Mid-Level","recruiter":"Amanda Gonçalves Alves","createdDate":"23/02/2026","closedDate":"","startDate":"","aging":"296","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"02/03/2026","remainingDays":"-290"},{"req":"27730","name":"Midlevel Android Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Android- Kotlin","seniority":"3 - Mid-Level","recruiter":"Amanda Gonçalves Alves","createdDate":"23/02/2026","closedDate":"","startDate":"","aging":"15","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"02/03/2026","remainingDays":"-8"},{"req":"27731","name":"Mid-level BFF Developer NodeJS [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"NodeJs","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"23/02/2026","closedDate":"","startDate":"","aging":"11","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"02/03/2026","remainingDays":"-22"},{"req":"27812","name":"Tech Lead, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"React","seniority":"5 - Master / Manager","recruiter":"Amanda Gonçalves Alves","createdDate":"25/02/2026","closedDate":"","startDate":"","aging":"9","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"16/03/2026","remainingDays":"-10"},{"req":"27878","name":"Fullstack Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"NodeJs","seniority":"4 - Senior","recruiter":"Bruna Silva e Silva","createdDate":"02/03/2026","closedDate":"","startDate":"","aging":"2","reason":"Growth","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"Yes","hasFinalInterview":"Yes","blockCategory":"","ttfBD":"01/04/2026","remainingDays":"12"},{"req":"27879","name":"Master iOS Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"iOS- Swift","seniority":"5 - Master / Manager","recruiter":"Amanda Gonçalves Alves","createdDate":"02/03/2026","closedDate":"","startDate":"","aging":"4","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"Yes","hasFinalInterview":"Yes","blockCategory":"Process - Block mobilidade interna","ttfBD":"02/03/2026","remainingDays":"-24"},{"req":"27880","name":"Senior Fullstack Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Typescript","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"02/03/2026","closedDate":"","startDate":"","aging":"4","reason":"Growth","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"02/03/2026","remainingDays":"-24"},{"req":"28041","name":"Senior iOS Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"iOS- Swift","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"10/03/2026","closedDate":"","startDate":"","aging":"0","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"30/03/2026","remainingDays":"6"},{"req":"28042","name":"Mid-level Fullstack Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"React","seniority":"3 - Mid-Level","recruiter":"Amanda Gonçalves Alves","createdDate":"10/03/2026","closedDate":"","startDate":"","aging":"7","reason":"Replacement","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"23/03/2026","remainingDays":"6"},{"req":"28043","name":"Sr. Fullstack Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Java","seniority":"4 - Senior","recruiter":"Laura Ortiz","createdDate":"10/03/2026","closedDate":"","startDate":"","aging":"0","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/04/2026","remainingDays":"6"},{"req":"28044","name":"Sr. Fullstack Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"Java","seniority":"4 - Senior","recruiter":"Jéssica Mayala Do Espírito Santo","createdDate":"09/03/2026","closedDate":"","startDate":"","aging":"282","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"13/04/2026","remainingDays":"-248"},{"req":"28045","name":"Sr. Fullstack Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"Java","seniority":"4 - Senior","recruiter":"Jéssica Mayala Do Espírito Santo","createdDate":"10/03/2026","closedDate":"","startDate":"","aging":"281","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/04/2026","remainingDays":"-260"},{"req":"28083","name":"Master Android Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Android- Kotlin","seniority":"5 - Master / Manager","recruiter":"Amanda Gonçalves Alves","createdDate":"11/03/2026","closedDate":"","startDate":"","aging":"1","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"30/03/2026","remainingDays":"4"},{"req":"28087","name":"Senior iOS Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"iOS- Swift","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"10/03/2026","closedDate":"","startDate":"","aging":"281","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/04/2026","remainingDays":"-260"},{"req":"28089","name":"Squad lead [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Squad Leader","technologies":"Not applicable","seniority":"5 - Master / Manager","recruiter":"Aline Franciele de Matos Miron","createdDate":"11/03/2026","closedDate":"","startDate":"","aging":"7","reason":"Growth","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"10/04/2026","remainingDays":"21"},{"req":"28092","name":"iOS Tech Lead [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"iOS- Swift","seniority":"4 - Senior","recruiter":"Laura Ortiz","createdDate":"11/03/2026","closedDate":"","startDate":"","aging":"1","reason":"Growth","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/04/2026","remainingDays":"6"},{"req":"28093","name":"Android Tech Lead [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"Android- Kotlin","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"11/03/2026","closedDate":"","startDate":"","aging":"1","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/04/2026","remainingDays":"6"},{"req":"28094","name":"BFF Tech Lead - NodeJS [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"NodeJs","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"11/03/2026","closedDate":"","startDate":"","aging":"1","reason":"Growth","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/04/2026","remainingDays":"6"},{"req":"28097","name":"QA Senior Automation [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Tester","technologies":"Not applicable","seniority":"4 - Senior","recruiter":"Laura Ortiz","createdDate":"11/03/2026","closedDate":"","startDate":"","aging":"12","reason":"Growth","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/04/2026","remainingDays":"9"},{"req":"28098","name":"Senior iOS Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"iOS- Swift","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"11/03/2026","closedDate":"","startDate":"","aging":"1","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/05/2026","remainingDays":"36"},{"req":"28106","name":"Senior Android Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Android- Kotlin","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"11/03/2026","closedDate":"","startDate":"","aging":"1","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/05/2026","remainingDays":"36"},{"req":"28107","name":"Senior BFF Developer NodeJS [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"NodeJs","seniority":"4 - Senior","recruiter":"Laura Ortiz","createdDate":"11/03/2026","closedDate":"","startDate":"","aging":"1","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/05/2026","remainingDays":"36"},{"req":"28423","name":"Mid-level Fullstack Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"React","seniority":"3 - Mid-Level","recruiter":"Amanda Gonçalves Alves","createdDate":"23/03/2026","closedDate":"","startDate":"","aging":"2","reason":"Replacement","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"30/04/2026","remainingDays":"35"},{"req":"28424","name":"Tech Lead Fullstack, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"Java + Springboot","seniority":"5 - Master / Manager","recruiter":"Amanda Gonçalves Alves","createdDate":"23/03/2026","closedDate":"","startDate":"","aging":"268","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"30/04/2026","remainingDays":"-231"},{"req":"28452","name":"Midlevel Android Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Android- Kotlin","seniority":"3 - Mid-Level","recruiter":"Laura Ortiz","createdDate":"24/03/2026","closedDate":"","startDate":"","aging":"1","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/06/2026","remainingDays":"67"},{"req":"28536","name":"QA Senior Automation [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Tester","technologies":"Not applicable","seniority":"4 - Senior","recruiter":"Jéssica Mayala Do Espírito Santo","createdDate":"26/03/2026","closedDate":"","startDate":"","aging":"265","reason":"Growth","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/05/2026","remainingDays":"-230"},{"req":"28537","name":"Scrum Master [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Scrum Master","technologies":"Not applicable","seniority":"4 - Senior","recruiter":"Laura Ortiz","createdDate":"26/03/2026","closedDate":"","startDate":"","aging":"4","reason":"Growth","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"20/04/2026","remainingDays":""},{"req":"28538","name":"Back End Developer","client":"Invesco","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"PL SQL","seniority":"5 - Master / Manager","recruiter":"Veronica Rodriguez","createdDate":"26/03/2026","closedDate":"","startDate":"","aging":"265","reason":"Growth","location":"United States","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"30/04/2026","remainingDays":"-231"},{"req":"28597","name":"React Native Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"React Native","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"30/03/2026","closedDate":"","startDate":"","aging":"261","reason":"Growth","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"15/04/2026","remainingDays":"-246"},{"req":"28598","name":"React Native Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"React Native","seniority":"3 - Mid-Level","recruiter":"Jéssica Mayala Do Espírito Santo","createdDate":"30/03/2026","closedDate":"","startDate":"","aging":"261","reason":"Growth","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"15/04/2026","remainingDays":"-246"},{"req":"28599","name":"Senior BFF Developer NodeJS [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"NodeJs","seniority":"4 - Senior","recruiter":"Laura Ortiz","createdDate":"30/03/2026","closedDate":"","startDate":"","aging":"","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"15/04/2026","remainingDays":""},{"req":"28600","name":"Senior BFF Developer NodeJS [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"NodeJs","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"30/03/2026","closedDate":"","startDate":"","aging":"","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"15/04/2026","remainingDays":""},{"req":"28667","name":"Sr. Fullstack Developer, Campinas [Vanguard]1","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Java","seniority":"4 - Senior","recruiter":"Jéssica Mayala Do Espírito Santo","createdDate":"01/04/2026","closedDate":"","startDate":"","aging":"","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"","remainingDays":""},{"req":"","name":"Sr. Fullstack Developer, Campinas [Vanguard]2","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Java","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"01/04/2026","closedDate":"","startDate":"","aging":"259","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"15/04/2026","remainingDays":"-246"},{"req":"28669","name":"Sr. Fullstack Developer, Campinas [Vanguard] 3","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Java","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"01/04/2026","closedDate":"","startDate":"","aging":"259","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"15/04/2026","remainingDays":"-246"},{"req":"28670","name":"React Native Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"React Native","seniority":"4 - Senior","recruiter":"Jéssica Mayala Do Espírito Santo","createdDate":"01/04/2026","closedDate":"","startDate":"","aging":"","reason":"Growth","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"","remainingDays":""},{"req":"28671","name":"Senior BFF Developer NodeJS [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"NodeJs","seniority":"4 - Senior","recruiter":"Jéssica Mayala Do Espírito Santo","createdDate":"01/04/2026","closedDate":"","startDate":"","aging":"","reason":"Growth","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"","remainingDays":""},{"req":"28867","name":"Mid Level iOS Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"iOS- Swift","seniority":"3 - Mid-Level","recruiter":"Jéssica Mayala Do Espírito Santo","createdDate":"13/04/2026","closedDate":"","startDate":"","aging":"247","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/06/2026","remainingDays":"-199"},{"req":"28868","name":"Midlevel Android Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Android- Kotlin","seniority":"3 - Mid-Level","recruiter":"Amanda Gonçalves Alves","createdDate":"13/04/2026","closedDate":"14/07/2026","startDate":"23/07/2026","aging":"247","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/06/2026","remainingDays":"-199"},{"req":"28869","name":"Mid-level BFF Developer NodeJS [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"NodeJs","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"13/04/2026","closedDate":"","startDate":"","aging":"247","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"04/05/2026","remainingDays":"-227"},{"req":"29130","name":"Senior Project Manager [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Senior Manager","technologies":"Not applicable","seniority":"6 - Master 2 / Senior Manager","recruiter":"Amanda Gonçalves Alves","createdDate":"29/04/2026","closedDate":"","startDate":"","aging":"231","reason":"Growth","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"15/05/2026","remainingDays":"-216"},{"req":"29156","name":"Senior Android Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Android- Kotlin","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"29/04/2026","closedDate":"","startDate":"","aging":"231","reason":"Replacement","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"08/05/2026","remainingDays":"-223"},{"req":"29209","name":"Senior iOS Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"iOS- Swift","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"05/05/2026","closedDate":"19/06/2026","startDate":"16/07/2026","aging":"225","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"17/06 aprovado com Fabianea, sem pipe interno","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"08/05/2026","remainingDays":"-223"},{"req":"29328","name":"[Vanguard] Senior Mobile Devops","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"DevOps Engineer","technologies":"iOS- Swift","seniority":"5 - Master / Manager","recruiter":"Amanda Gonçalves Alves","createdDate":"12/05/2026","closedDate":"","startDate":"","aging":"218","reason":"Replacement","location":"","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"13/05/2026","remainingDays":"-218"},{"req":"29460","name":"Mid-level Fullstack Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Java","seniority":"4 - Senior","recruiter":"Jéssica Mayala Do Espírito Santo","createdDate":"19/05/2026","closedDate":"","startDate":"","aging":"","reason":"Growth","location":"","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/06/2026","remainingDays":""},{"req":"29473","name":"QA Senior Automation [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Tester","technologies":"Not applicable","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"20/05/2026","closedDate":"12/06/2026","startDate":"01/07/2026","aging":"210","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/06/2026","remainingDays":"-199"},{"req":"29540","name":"Senior iOS Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"iOS- Swift","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"22/05/2026","closedDate":"30/07/2026","startDate":"10/08/2026","aging":"208","reason":"Growth - Standard","location":"Brazil","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"Process - Vaga Presencial","ttfBD":"01/06/2026","remainingDays":"-199"},{"req":"29681","name":"Senior iOS Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"iOS- Swift","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"01/06/2026","closedDate":"17/6","startDate":"","aging":"198","reason":"Growth - Standard","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"08/06/2026","remainingDays":"-192"},{"req":"29682","name":"Senior FullStack Developer  [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Python","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"01/06/2026","closedDate":"23/06/2026","startDate":"01/07/2026","aging":"198","reason":"Growth - Standard","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/07/2026","remainingDays":"-169"},{"req":"29857","name":"Mid Level iOS Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"iOS- Swift","seniority":"3 - Mid-Level","recruiter":"Jéssica Mayala Do Espírito Santo","createdDate":"10/06/2026","closedDate":"","startDate":"","aging":"189","reason":"Investment","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"15/06/2026","remainingDays":"-185"},{"req":"29891","name":"Tech Lead [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer Master","technologies":"Java + Springboot","seniority":"5 - Master / Manager","recruiter":"Laura Ortiz","createdDate":"11/06/2026","closedDate":"26/06/2026","startDate":"15/07/2026","aging":"188","reason":"Growth - Standard","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/07/2026","remainingDays":"-169"},{"req":"29892","name":"Backend Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Java + Springboot","seniority":"4 - Senior","recruiter":"Jéssica Mayala Do Espírito Santo","createdDate":"11/06/2026","closedDate":"07/08/2026","startDate":"24/08/2026","aging":"188","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"Funnel - Oferta Declinada","ttfBD":"01/07/2026","remainingDays":"-169"},{"req":"29893","name":"Backend Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Java + Springboot","seniority":"4 - Senior","recruiter":"Jéssica Mayala Do Espírito Santo","createdDate":"11/06/2026","closedDate":"20/07/2026","startDate":"03/08/2026","aging":"188","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/07/2026","remainingDays":"-169"},{"req":"29894","name":"Backend Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Java + Springboot","seniority":"4 - Senior","recruiter":"Jéssica Mayala Do Espírito Santo","createdDate":"11/06/2026","closedDate":"17/07/2026","startDate":"03/08/2026","aging":"188","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/07/2026","remainingDays":"-169"},{"req":"29895","name":"QA Senior Automation [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Tester","technologies":"Not applicable","seniority":"4 - Senior","recruiter":"Laura Ortiz","createdDate":"11/06/2026","closedDate":"30/06/2026","startDate":"06/07/2026","aging":"188","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/07/2026","remainingDays":"-169"},{"req":"29896","name":"Business Analyst, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Business Analyst","technologies":"Not applicable","seniority":"4 - Senior","recruiter":"Laura Ortiz","createdDate":"11/06/2026","closedDate":"01/07/2026","startDate":"13/07/2026","aging":"188","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/07/2026","remainingDays":"-169"},{"req":"29939","name":"Backend Developer (JAVA) [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Java + Springboot","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"15/06/2026","closedDate":"14/07/2026","startDate":"03/08/2026","aging":"184","reason":"Growth","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/07/2026","remainingDays":"-169"},{"req":"29940","name":"Mid-level Fullstack Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"React","seniority":"3 - Mid-Level","recruiter":"Amanda Gonçalves Alves","createdDate":"15/06/2026","closedDate":"01/07/2026","startDate":"01/07/2026","aging":"184","reason":"Replacement","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/07/2026","remainingDays":"-169"},{"req":"30076","name":"Mid-level Fullstack Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"React","seniority":"3 - Mid-Level","recruiter":"Amanda Gonçalves Alves","createdDate":"22/06/2026","closedDate":"","startDate":"","aging":"177","reason":"Growth - Standard","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/08/2026","remainingDays":"-138"},{"req":"30114","name":"Sr Fullstack Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"React","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"23/06/2026","closedDate":"26/06/2026","startDate":"01/07/2026","aging":"176","reason":"Growth - Standard","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"13/07/2026","remainingDays":"-157"},{"req":"30115","name":"Mid-level Fullstack Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"React","seniority":"3 - Mid-Level","recruiter":"Amanda Gonçalves Alves","createdDate":"23/06/2026","closedDate":"08/07/2026","startDate":"13/07/2026","aging":"176","reason":"Growth - Standard","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"15/07/2026","remainingDays":"-155"},{"req":"30151","name":"Senior Android Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Android- Kotlin","seniority":"4 - Senior","recruiter":"Heloísa Maciel de Andrade","createdDate":"24/06/2026","closedDate":"10/07/2026","startDate":"03/08/2026","aging":"175","reason":"Replacement","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"Process - Vaga Presencial","ttfBD":"20/07/2026","remainingDays":"-150"},{"req":"30165","name":"Senior Android Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Android- Kotlin","seniority":"4 - Senior","recruiter":"Heloísa Maciel de Andrade","createdDate":"25/06/2026","closedDate":"03/07/2026","startDate":"13/07/2026","aging":"174","reason":"Replacement","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"Process - Vaga Presencial","ttfBD":"13/07/2026","remainingDays":"-157"},{"req":"30284","name":"Business Analyst, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Business Analyst","technologies":"Not applicable","seniority":"4 - Senior","recruiter":"Jéssica Mayala Do Espírito Santo","createdDate":"01/07/2026","closedDate":"31/07/2026","startDate":"","aging":"169","reason":"Replacement","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"Yes","hasFinalInterview":"Yes","blockCategory":"Process - Vaga Presencial","ttfBD":"03/08/2026","remainingDays":"-136"},{"req":"30286","name":"Mid-Level Fullstack Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"React","seniority":"3 - Mid-Level","recruiter":"Amanda Gonçalves Alves","createdDate":"01/07/2026","closedDate":"","startDate":"","aging":"169","reason":"Replacement","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"15/07/2026","remainingDays":"-155"},{"req":"30319","name":"Senior Data Engineer  [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Data Developer","technologies":"Python","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"02/07/2026","closedDate":"14/10/2026","startDate":"03/11/2026","aging":"167","reason":"Replacement","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/08/2026","remainingDays":"-138"},{"req":"30389","name":"Backend Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Java + Springboot","seniority":"3 - Mid-Level","recruiter":"Jéssica Mayala Do Espírito Santo","createdDate":"08/07/2026","closedDate":"31/07/2026","startDate":"24/08/2026","aging":"161","reason":"Growth","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"31/07/2026","remainingDays":"-139"},{"req":"30412","name":"Squad Leader/PM","client":"Grayscale","alliance":"","status":"Closed","role":"Project Manager","technologies":"Not applicable","seniority":"5 - Master / Manager","recruiter":"Julia Marquesine Rocha","createdDate":"10/07/2026","closedDate":"10/07/2026","startDate":"14/07/2026","aging":"160","reason":"Growth - Standard","location":"","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"14/07/2026","remainingDays":"-156"},{"req":"30444","name":"Senior /Master Android Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Android- Kotlin","seniority":"5 - Master / Manager","recruiter":"Tayná Luiza dos Santos de Oliveira","createdDate":"13/07/2026","closedDate":"24/07/2026","startDate":"06/08/2026","aging":"156","reason":"Replacement","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"15/07/2026","remainingDays":"-155"},{"req":"30445","name":"Senior Android Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Android- Kotlin","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"13/07/2026","closedDate":"21/07/2026","startDate":"03/08/2026","aging":"156","reason":"Replacement","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"03/08/2026","remainingDays":"-136"},{"req":"30487","name":"Mid Level iOS Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"iOS- Swift","seniority":"3 - Mid-Level","recruiter":"Amanda Gonçalves Alves","createdDate":"14/07/2026","closedDate":"22/07/2026","startDate":"03/08/2026","aging":"155","reason":"Investment","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"03/08/2026","remainingDays":"-136"},{"req":"30515","name":"Senior Fullstack Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"React","seniority":"3 - Mid-Level","recruiter":"Amanda Gonçalves Alves","createdDate":"16/07/2026","closedDate":"20/07/2026","startDate":"13/07/2026","aging":"153","reason":"Growth - Standard","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"03/08/2026","remainingDays":"-136"},{"req":"30516","name":"Mid-Level Fullstack Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"React","seniority":"3 - Mid-Level","recruiter":"Amanda Gonçalves Alves","createdDate":"16/07/2026","closedDate":"27/07/2026","startDate":"06/08/2026","aging":"153","reason":"Growth - Standard","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"10/08/2026","remainingDays":"-129"},{"req":"30517","name":"Mid-Level Fullstack Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"React","seniority":"3 - Mid-Level","recruiter":"Amanda Gonçalves Alves","createdDate":"16/07/2026","closedDate":"30/07/2026","startDate":"10/08/2026","aging":"153","reason":"Growth - Standard","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"10/08/2026","remainingDays":"-129"},{"req":"30518","name":"Mid-Level Fullstack Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"React","seniority":"3 - Mid-Level","recruiter":"Amanda Gonçalves Alves","createdDate":"16/07/2026","closedDate":"30/07/2026","startDate":"03/08/2026","aging":"153","reason":"Growth - Standard","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"03/08/2026","remainingDays":"-136"},{"req":"30524","name":"Senior Fullstack Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"React","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"16/07/2026","closedDate":"24/07/2026","startDate":"17/08/2026","aging":"153","reason":"Replacement","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"03/08/2026","remainingDays":"-136"},{"req":"30558","name":"Senior Android Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"Android- Kotlin","seniority":"4 - Senior","recruiter":"Jéssica Mayala Do Espírito Santo","createdDate":"17/07/2026","closedDate":"","startDate":"","aging":"152","reason":"Replacement","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"10/08/2026","remainingDays":"-129"},{"req":"30595","name":"Arch Manager [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Architecture Manager","technologies":"Not applicable","seniority":"6 - Master 2 / Senior Manager","recruiter":"Amanda Gonçalves Alves","createdDate":"20/07/2026","closedDate":"21/07/2026","startDate":"23/07/2026","aging":"149","reason":"Growth","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"03/08/2026","remainingDays":"-136"},{"req":"30736","name":"Mid- level Fullstack Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"React","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"24/07/2026","closedDate":"27/07/2026","startDate":"10/08/2026","aging":"145","reason":"Replacement","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"03/08/2026","remainingDays":"-136"},{"req":"30759","name":"Lean Delivery Manager","client":"TechnipFMC","alliance":"","status":"Canceled","role":"Senior Manager","technologies":"..Não se aplica (INATIVO)","seniority":"6 - Senior Manager / Master 2","recruiter":"Laura Ortiz","createdDate":"27/07/2026","closedDate":"","startDate":"","aging":"142","reason":"Growth - Standard","location":"","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"Yes","hasFinalInterview":"Yes","blockCategory":"Business - Aguardando SOW","ttfBD":"10/08/2026","remainingDays":"-129"},{"req":"30768","name":"AI Engineer","client":"TechnipFMC","alliance":"Borealis Alliance","status":"Closed","role":"Developer","technologies":"Python","seniority":"5 - Master / Manager","recruiter":"Laura Ortiz","createdDate":"28/07/2026","closedDate":"10/08/2026","startDate":"03/08/2026","aging":"141","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"Yes","hasFinalInterview":"Yes","blockCategory":"Business - Aguardando SOW","ttfBD":"07/08/2026","remainingDays":"-132"},{"req":"30815","name":"iOS Tech Lead [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"iOS- Swift","seniority":"5 - Master / Manager","recruiter":"Amanda Gonçalves Alves","createdDate":"30/07/2026","closedDate":"30/09/2026","startDate":"03/11/2026","aging":"139","reason":"Growth","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"10/08/2026","remainingDays":"-129"},{"req":"31128","name":"Senior Fullstack Developer, Campinas [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"React","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"17/08/2026","closedDate":"","startDate":"","aging":"121","reason":"Growth - Standard","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/09/2026","remainingDays":"-107"},{"req":"31158","name":"Backend Developer (JAVA) [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Java + Springboot","seniority":"3 - Mid-Level","recruiter":"Amanda Gonçalves Alves","createdDate":"18/08/2026","closedDate":"11/09/2026","startDate":"21/09/2026","aging":"120","reason":"Replacement","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"Sem Block","ttfBD":"14/09/2026","remainingDays":"-94"},{"req":"31373","name":"BFF Tech Lead [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"NodeJs","seniority":"5 - Master / Manager","recruiter":"Amanda Gonçalves Alves","createdDate":"28/08/2026","closedDate":"","startDate":"","aging":"110","reason":"Growth","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/10/2026","remainingDays":"-77"},{"req":"31374","name":"iOS Tech Lead [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"iOS- Swift","seniority":"5 - Master / Manager","recruiter":"Amanda Gonçalves Alves","createdDate":"28/08/2026","closedDate":"30/09/2026","startDate":"01/10/2026","aging":"110","reason":"Growth","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/10/2026","remainingDays":"-77"},{"req":"31385","name":"Android Tech Lead [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"Android- Kotlin","seniority":"5 - Master / Manager","recruiter":"Amanda Gonçalves Alves","createdDate":"28/08/2026","closedDate":"02/10/2026","startDate":"19/10/2026","aging":"110","reason":"Growth","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/10/2026","remainingDays":"-77"},{"req":"31388","name":"Senior Android Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"Android- Kotlin","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"28/08/2026","closedDate":"","startDate":"","aging":"110","reason":"Growth - Standard","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/10/2026","remainingDays":"-77"},{"req":"31389","name":"Senior BFF Developer NodeJS [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"NodeJs","seniority":"4 - Senior","recruiter":"Laura Ortiz","createdDate":"28/08/2026","closedDate":"","startDate":"","aging":"110","reason":"Growth - Standard","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/10/2026","remainingDays":"-77"},{"req":"31390","name":"Senior iOS Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"iOS- Swift","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"28/08/2026","closedDate":"30/09/2026","startDate":"13/10/2026","aging":"110","reason":"Growth - Standard","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/10/2026","remainingDays":"-77"},{"req":"31451","name":"Sr QA Analyst (Automation Testing)","client":"Equity Resources","alliance":"Borealis Alliance","status":"Closed","role":"Quality Analyst","technologies":"Not applicable","seniority":"4 - Senior","recruiter":"Nicoly Gonçalves Szkabriy","createdDate":"31/08/2026","closedDate":"21/09/2026","startDate":"12/10/2026","aging":"107","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"Yes","hasFinalInterview":"Yes","blockCategory":"Sem Block","ttfBD":"14/09/2026","remainingDays":"-94"},{"req":"31561","name":"Mid Level iOS Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"iOS- Swift","seniority":"3 - Mid-Level","recruiter":"Amanda Gonçalves Alves","createdDate":"08/09/2026","closedDate":"","startDate":"","aging":"99","reason":"Growth - Standard","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"15/09/2026","remainingDays":"-93"},{"req":"31563","name":"Senior Data Engineer (Databricks) [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Open","role":"Data Developer","technologies":"Databricks","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"08/09/2026","closedDate":"","startDate":"","aging":"99","reason":"Growth - Standard","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"Yes","hasFinalInterview":"","blockCategory":"Process - Vaga Presencial","ttfBD":"01/10/2026","remainingDays":"-77"},{"req":"31564","name":"Data Architect (Databricks) [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Data Architect","technologies":"Databricks","seniority":"4 - Senior","recruiter":"Laura Ortiz","createdDate":"08/09/2026","closedDate":"29/10/2026","startDate":"12/11/2026","aging":"99","reason":"Growth - Standard","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"Funnel - Perfil Complexo","ttfBD":"01/10/2026","remainingDays":"-77"},{"req":"31565","name":"BFF  Nodejs Mid-level [Vanguard] Internal Only","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"NodeJs","seniority":"3 - Mid-Level","recruiter":"Amanda Gonçalves Alves","createdDate":"08/09/2026","closedDate":"30/09/2026","startDate":"08/10/2026","aging":"99","reason":"Replacement","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/10/2026","remainingDays":"-77"},{"req":"31572","name":"Senior Data Engineer (Databricks) [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Data Developer","technologies":"Databricks","seniority":"4 - Senior","recruiter":"Laura Ortiz","createdDate":"08/09/2026","closedDate":"05/10/2026","startDate":"03/11/2026","aging":"99","reason":"Growth - Standard","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"Funnel - Perfil Complexo","ttfBD":"01/10/2026","remainingDays":"-77"},{"req":"31608","name":"Systems Architect","client":"Grayscale","alliance":"Borealis Alliance","status":"Closed","role":"Systems Architect","technologies":"Cloud AWS","seniority":"5 - Master / Manager","recruiter":"Veronica Rodriguez","createdDate":"09/09/2026","closedDate":"24/09/2026","startDate":"28/09/2026","aging":"98","reason":"Replacement","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/10/2026","remainingDays":"-77"},{"req":"31653","name":"Trainee Developer (Colombia)","client":"HubSpot","alliance":"Borealis Alliance","status":"Canceled","role":"Developer","technologies":"Typescript","seniority":"1 - Intern","recruiter":"Julia Marquesine Rocha","createdDate":"11/09/2026","closedDate":"","startDate":"","aging":"96","reason":"Replacement","location":"Colombia","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"11/09/2026","remainingDays":"-97"},{"req":"31669","name":"Mid level iOS Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"iOS- Swift","seniority":"3 - Mid-Level","recruiter":"Amanda Gonçalves Alves","createdDate":"14/09/2026","closedDate":"23/09/2026","startDate":"01/10/2026","aging":"93","reason":"Growth - Standard","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/10/2026","remainingDays":"-77"},{"req":"31670","name":"BFF  Nodejs Mid-level [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Developer","technologies":"NodeJs","seniority":"3 - Mid-Level","recruiter":"Amanda Gonçalves Alves","createdDate":"14/09/2026","closedDate":"30/09/2026","startDate":"13/10/2026","aging":"93","reason":"Growth - Standard","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/10/2026","remainingDays":"-77"},{"req":"31671","name":"Mid Level Android Developer [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"Android- Kotlin","seniority":"3 - Mid-Level","recruiter":"Amanda Gonçalves Alves","createdDate":"14/09/2026","closedDate":"","startDate":"","aging":"93","reason":"Growth - Standard","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/10/2026","remainingDays":"-77"},{"req":"31731","name":"Mid/Sr Front-end Developer","client":"Populus","alliance":"Borealis Alliance","status":"Canceled","role":"Developer","technologies":"Javascript","seniority":"3 - Mid-Level","recruiter":"Heloísa Maciel de Andrade","createdDate":"15/09/2026","closedDate":"","startDate":"","aging":"92","reason":"Replacement","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"21/09/2026","remainingDays":"-87"},{"req":"31852","name":"Strategist Master","client":"Equity Resources","alliance":"Borealis Alliance","status":"Closed","role":"Strategist Master","technologies":"..Não se aplica (INATIVO)","seniority":"6 - Master 2 / Senior Manager","recruiter":"Julia Marquesine Rocha","createdDate":"18/09/2026","closedDate":"22/09/2026","startDate":"23/09/2026","aging":"89","reason":"Investment","location":"United States","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"22/09/2026","remainingDays":"-86"},{"req":"31856","name":"Strategist Master","client":"Equity Resources","alliance":"Borealis Alliance","status":"Closed","role":"Strategist Master","technologies":"..Não se aplica (INATIVO)","seniority":"6 - Master 2 / Senior Manager","recruiter":"Julia Marquesine Rocha","createdDate":"21/09/2026","closedDate":"22/09/2026","startDate":"23/09/2026","aging":"86","reason":"Investment","location":"United States","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"22/09/2026","remainingDays":"-86"},{"req":"31977","name":"Senior Data Engineer (Databricks) [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Open","role":"Data Developer","technologies":"Databricks","seniority":"4 - Senior","recruiter":"Lydiane Aparecida Lancelotti Gomes","createdDate":"28/09/2026","closedDate":"","startDate":"","aging":"79","reason":"Growth - Standard","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"Yes","hasFinalInterview":"","blockCategory":"Process - Vaga Presencial","ttfBD":"05/10/2026","remainingDays":"-73"},{"req":"31978","name":"Mid-level Data Engineer (Databricks) [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Data Developer","technologies":"Databricks","seniority":"3 - Mid-Level","recruiter":"Amanda Gonçalves Alves","createdDate":"28/09/2026","closedDate":"19/10/2026","startDate":"03/11/2026","aging":"79","reason":"Growth - Standard","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"05/10/2026","remainingDays":"-73"},{"req":"31979","name":"QA Senior Automation [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Tester","technologies":"Not applicable","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"28/09/2026","closedDate":"","startDate":"","aging":"79","reason":"Growth - Standard","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"13/10/2026","remainingDays":"-65"},{"req":"32081","name":"[Grayscale] Sr Product Manager","client":"Grayscale","alliance":"Borealis Alliance","status":"Closed","role":"Product Development Manager","technologies":"..Não se aplica (INATIVO)","seniority":"5 - Master / Manager","recruiter":"Julia Marquesine Rocha","createdDate":"01/10/2026","closedDate":"19/10/2026","startDate":"03/11/2026","aging":"76","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"03/11/2026","remainingDays":"-44"},{"req":"32147","name":"BR Intern Developer","client":"HubSpot","alliance":"Borealis Alliance","status":"Closed","role":"Developer","technologies":"Typescript","seniority":"1 - Intern","recruiter":"Cintia Vanzei Maldonado Borges","createdDate":"02/10/2026","closedDate":"10/11/2026","startDate":"23/11/2026","aging":"75","reason":"Replacement","location":"Brazil","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"Business - Aguardando decisão HM","ttfBD":"23/11/2026","remainingDays":"-24"},{"req":"32152","name":"Senior BFF Developer NodeJS [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Canceled","role":"Developer","technologies":"NodeJs","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"05/10/2026","closedDate":"","startDate":"","aging":"72","reason":"Growth - Standard","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"Yes","hasFinalInterview":"Yes","blockCategory":"","ttfBD":"03/11/2026","remainingDays":"-44"},{"req":"32506","name":"[PFG] Senior Azure Cloud Platform Engineer / Site Reliability Engineer","client":"Populus","alliance":"Borealis Alliance","status":"Canceled","role":"DevOps Engineer","technologies":"Cloud Azure","seniority":"4 - Senior","recruiter":"Amanda Milan","createdDate":"28/10/2026","closedDate":"","startDate":"","aging":"49","reason":"Growth - Standard","location":"Colombia","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"09/11/2026","remainingDays":"-38"},{"req":"32508","name":"Senior - AI Engineer","client":"Equity Resources","alliance":"Borealis Alliance","status":"Closed","role":"AI Engineer","technologies":"LLMs","seniority":"4 - Senior","recruiter":"Heloísa Maciel de Andrade","createdDate":"28/10/2026","closedDate":"10/11/2026","startDate":"30/11/2026","aging":"49","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"Yes","hasFinalInterview":"Yes","blockCategory":"Process - Block mobilidade interna","ttfBD":"30/11/2026","remainingDays":"-17"},{"req":"32509","name":"Mid - Quality Analyst","client":"Equity Resources","alliance":"Borealis Alliance","status":"Canceled","role":"Quality Analyst","technologies":"Automation Tests Web","seniority":"3 - Mid-Level","recruiter":"Heloísa Maciel de Andrade","createdDate":"28/10/2026","closedDate":"","startDate":"","aging":"49","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"Yes","hasFinalInterview":"","blockCategory":"","ttfBD":"23/11/2026","remainingDays":"-24"},{"req":"32510","name":"Mid - Business Analyst","client":"Equity Resources","alliance":"Borealis Alliance","status":"Canceled","role":"Business Analyst","technologies":"LLMs","seniority":"3 - Mid-Level","recruiter":"Julia Marquesine Rocha","createdDate":"28/10/2026","closedDate":"","startDate":"","aging":"49","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"23/11/2026","remainingDays":"-24"},{"req":"32512","name":"Senior - AI Deployment Engineer","client":"Equity Resources","alliance":"Borealis Alliance","status":"Closed","role":"AI Deployment Engineer","technologies":"LLMs","seniority":"4 - Senior","recruiter":"Amanda Milan","createdDate":"28/10/2026","closedDate":"13/11/2026","startDate":"07/12/2026","aging":"49","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"07/12/2026","remainingDays":"-10"},{"req":"32534","name":"Sr UI/UX Designer","client":"Grayscale","alliance":"Borealis Alliance","status":"Closed","role":"Designer","technologies":"..Não se aplica (INATIVO)","seniority":"4 - Senior","recruiter":"Nicoly Gonçalves Szkabriy","createdDate":"30/10/2026","closedDate":"16/11/2026","startDate":"17/11/2026","aging":"47","reason":"Replacement","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"19/11/2026","remainingDays":"-28"},{"req":"32545","name":"Mid - AI Engineer","client":"Equity Resources","alliance":"Borealis Alliance","status":"Canceled","role":"AI Engineer","technologies":"Synapse","seniority":"3 - Mid-Level","recruiter":"Heloísa Maciel De Andrade","createdDate":"03/11/2026","closedDate":"","startDate":"","aging":"43","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"Yes","hasFinalInterview":"","blockCategory":"","ttfBD":"23/11/2026","remainingDays":"-24"},{"req":"32549","name":"Mid - AI Engineer","client":"Equity Resources","alliance":"Borealis Alliance","status":"Canceled","role":"AI Engineer","technologies":"Synapse","seniority":"3 - Mid-Level","recruiter":"Heloísa Maciel De Andrade","createdDate":"03/11/2026","closedDate":"","startDate":"","aging":"43","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"Yes","hasFinalInterview":"","blockCategory":"","ttfBD":"23/11/2026","remainingDays":"-24"},{"req":"32556","name":"QA Senior Automation [Vanguard]","client":"Vanguard","alliance":"Centelha Alliance","status":"Closed","role":"Tester","technologies":"Not applicable","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"03/11/2026","closedDate":"13/11/2026","startDate":"03/12/2026","aging":"43","reason":"Growth - Standard","location":"Campinas, SP","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"03/12/2026","remainingDays":"-14"},{"req":"32686","name":"Senior Manager / AI Orchestrator","client":"Equity Resources","alliance":"Borealis Alliance","status":"Closed","role":"Senior Manager","technologies":"..Não se aplica (INATIVO)","seniority":"6 - Master 2 / Senior Manager","recruiter":"Heloísa Maciel de Andrade","createdDate":"11/11/2026","closedDate":"13/11/2026","startDate":"16/11/2026","aging":"35","reason":"Replacement","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"23/11/2026","remainingDays":"-24"},{"req":"32716","name":"AI Engineer","client":"Grayscale","alliance":"Borealis Alliance","status":"Closed","role":"AI Engineer","technologies":"Cloud AWS","seniority":"4 - Senior","recruiter":"Cintia Vanzei Maldonado Borges","createdDate":"12/11/2026","closedDate":"30/11/2026","startDate":"01/12/2026","aging":"34","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/12/2026","remainingDays":"-16"},{"req":"32717","name":"AI Engineer","client":"Grayscale","alliance":"Borealis Alliance","status":"Closed","role":"AI Engineer","technologies":"Cloud AWS","seniority":"4 - Senior","recruiter":"Cintia Vanzei Maldonado Borges","createdDate":"13/11/2026","closedDate":"","startDate":"","aging":"33","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"23/11/2026","remainingDays":"-24"},{"req":"32718","name":"Jr Dev (Back-end)","client":"Grayscale","alliance":"Borealis Alliance","status":"Closed","role":"AI Engineer","technologies":"Cloud AWS","seniority":"4 - Senior","recruiter":"Cintia Vanzei Maldonado Borges","createdDate":"13/11/2026","closedDate":"17/11/2026","startDate":"23/11/2026","aging":"33","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"23/11/2026","remainingDays":"-24"},{"req":"32758","name":"[Populus] Senior Fullstack Developer","client":"Populus","alliance":"Borealis Alliance","status":"Closed","role":"Developer","technologies":".Net","seniority":"4 - Senior","recruiter":"Julia Marquesine Rocha","createdDate":"17/11/2026","closedDate":"","startDate":"","aging":"29","reason":"Replacement","location":"Bogotá","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"Yes","hasFinalInterview":"Yes","blockCategory":"Business - Block agenda cliente","ttfBD":"01/12/2026","remainingDays":"-16"},{"req":"32759","name":"Product Manager","client":"Equity Resources","alliance":"Borealis Alliance","status":"Closed","role":"Product Manager","technologies":"..Não se aplica (INATIVO)","seniority":"5 - Master / Manager","recruiter":"Julia Marquesine Rocha","createdDate":"17/11/2026","closedDate":"19/11/2026","startDate":"01/12/2026","aging":"29","reason":"Growth - Standard","location":"United States","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"01/12/2026","remainingDays":"-16"},{"req":"32760","name":"Senior DevOps Engineer","client":"TechnipFMC","alliance":"Borealis Alliance","status":"Closed","role":"DevOps Engineer","technologies":"Devops","seniority":"4 - Senior","recruiter":"Aline Franciele De Matos Miron","createdDate":"17/11/2026","closedDate":"","startDate":"","aging":"29","reason":"Growth - Standard","location":"Brazil","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"23/11/2026","remainingDays":"-24"},{"req":"32761","name":"[Populus] Senior Fullstack Developer","client":"Populus","alliance":"Borealis Alliance","status":"Open","role":"Developer","technologies":".Net","seniority":"4 - Senior","recruiter":"Julia Marquesine Rocha","createdDate":"17/11/2026","closedDate":"","startDate":"","aging":"29","reason":"Replacement","location":"Bogotá","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"Yes","hasFinalInterview":"Yes","blockCategory":"Business - Block agenda cliente","ttfBD":"01/12/2026","remainingDays":"-16"},{"req":"32778","name":"[Grayscale] AI Orchestrator / Squad Leader","client":"Grayscale","alliance":"Borealis Alliance","status":"Closed","role":"AI Orchestrator","technologies":"..Não se aplica (INATIVO)","seniority":"4 - Senior","recruiter":"Julia Marquesine Rocha","createdDate":"19/11/2026","closedDate":"25/11/2026","startDate":"01/12/2026","aging":"27","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"07/12/2026","remainingDays":"-10"},{"req":"32793","name":"AI Engineer Master","client":"TechnipFMC","alliance":"Borealis Alliance","status":"Closed","role":"AI Engineer","technologies":"Not applicable","seniority":"5 - Master / Manager","recruiter":"Laura Ortiz","createdDate":"20/11/2026","closedDate":"","startDate":"","aging":"26","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"21/12/2026","remainingDays":"4"},{"req":"32794","name":"AI Engineer Master","client":"TechnipFMC","alliance":"Borealis Alliance","status":"Open","role":"AI Engineer","technologies":"Not applicable","seniority":"5 - Master / Manager","recruiter":"Laura Ortiz","createdDate":"20/11/2026","closedDate":"","startDate":"","aging":"26","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"21/12/2026","remainingDays":"4"},{"req":"32795","name":"AI Engineer Master","client":"TechnipFMC","alliance":"Borealis Alliance","status":"Open","role":"AI Engineer","technologies":"Not applicable","seniority":"5 - Master / Manager","recruiter":"Laura Ortiz","createdDate":"20/11/2026","closedDate":"","startDate":"","aging":"26","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"21/12/2026","remainingDays":"4"},{"req":"32813","name":"Sr AI Engineer - Agentic Development","client":"Grayscale","alliance":"Borealis Alliance","status":"Closed","role":"AI Engineer","technologies":"Cloud AWS","seniority":"4 - Senior","recruiter":"Thainá Silva Viapiana","createdDate":"24/11/2026","closedDate":"27/11/2026","startDate":"01/12/2026","aging":"22","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"21/12/2026","remainingDays":"4"},{"req":"32815","name":"Senior Data Engineer","client":"Grayscale","alliance":"Borealis Alliance","status":"Open","role":"Data Developer","technologies":"Cloud AWS","seniority":"4 - Senior","recruiter":"Lydiane Aparecida Lancelotti Gomes","createdDate":"24/11/2026","closedDate":"","startDate":"","aging":"22","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"21/12/2026","remainingDays":"4"},{"req":"32816","name":"Sr/Master AWS DevOps Engineer","client":"Grayscale","alliance":"Borealis Alliance","status":"Closed","role":"DevOps Engineer","technologies":"Cloud AWS","seniority":"4 - Senior","recruiter":"Veronica Rodriguez","createdDate":"24/11/2026","closedDate":"02/12/2026","startDate":"07/12/2026","aging":"22","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"21/12/2026","remainingDays":"4"},{"req":"32817","name":"Mid AI Engineer - Agentic Development","client":"Grayscale","alliance":"Borealis Alliance","status":"Closed","role":"AI Engineer","technologies":"Cloud AWS","seniority":"3 - Mid-Level","recruiter":"Thainá Silva Viapiana","createdDate":"24/11/2026","closedDate":"03/12/2026","startDate":"01/02/2027","aging":"22","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"21/12/2026","remainingDays":"4"},{"req":"32942","name":"[Vanguard] Data Scientist","client":"Vanguard","alliance":"Centelha Alliance","status":"Open","role":"Data Scientist","technologies":"..Não se aplica (INATIVO)","seniority":"4 - Senior","recruiter":"Amanda Gonçalves Alves","createdDate":"03/12/2026","closedDate":"","startDate":"","aging":"13","reason":"Growth - Standard","location":"Campinas, SP","type":"Staff Augmentation","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"14/12/2026","remainingDays":"-3"},{"req":"32961","name":"AI System Architect","client":"TechnipFMC","alliance":"Borealis Alliance","status":"Open","role":"Systems Architect","technologies":"Not applicable","seniority":"5 - Master / Manager","recruiter":"Laura Ortiz","createdDate":"04/12/2026","closedDate":"","startDate":"","aging":"12","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"","ttfBD":"04/01/2027","remainingDays":"18"},{"req":"32965","name":"AI Orchestrator / Squad Leader","client":"Grayscale","alliance":"Borealis Alliance","status":"Open","role":"AI Orchestrator","technologies":"..Não se aplica (INATIVO)","seniority":"4 - Senior","recruiter":"Thainá Silva Viapiana","createdDate":"06/12/2026","closedDate":"","startDate":"","aging":"10","reason":"Growth - Standard","location":"Brazil","type":"CI&T - Guided Team","affirmative":"","womenProfiles":"","hasFunnel":"","hasFinalInterview":"","blockCategory":"Business - Aguardando decisão HM","ttfBD":"21/12/2026","remainingDays":"4"}];
+
+const CLIENT_COLORS = {
+  "Guild":"#000050","Vanguard":"#FA5A50","Prudential":"#242459","CMG":"#690037",
+  "Invesco":"#8CB3D9","Pumpkin.care":"#D94A41","HubSpot":"#FA8982","Siemens":"#393973",
+  "Grayscale":"#6B6B99","Equity Resources":"#000050","SpyCloud":"#FA5A50",
+  "TechnipFMC":"#242459","Populus":"#690037","Covius":"#8CB3D9",
+  "Inter – Mexico":"#D94A41","Starwake":"#A26CA6","CV Holdings":"#393973","Lendevity":"#6B8FB3"
+};
+
+const CLIENT_DOMAINS = {
+  "Guild":"guildmortgage.com","Vanguard":"vanguard.com","Prudential":"prudential.com",
+  "CMG":"cmgfi.com","Invesco":"invesco.com","Pumpkin.care":"pumpkin.care",
+  "HubSpot":"hubspot.com","Siemens":"siemens.com","Grayscale":"grayscale.com",
+  "Equity Resources":"equityresources.com","SpyCloud":"spycloud.com","TechnipFMC":"technipfmc.com",
+  "Populus":"populus.ai","Covius":"covius.com","Inter – Mexico":"inter.mx",
+  "Starwake":"starwake.com","CV Holdings":"cvholdings.com","Lendevity":"lendevity.com"
+};
+
+const EXECUTIVES = [
+  {name:"Young Pham",role:"SVP, NA & EMEA Head of Banking & Financial Services",color:"#000050"},
+  {name:"Tim von Kaenel",role:"SVP, NA Head of Mortgage and FinTech",color:"#242459"},
+  {name:"Luciano Damasceno",role:"SVP, Digital Solutions",color:"#393973"},
+];
+
+const PEOPLE = [
+  // TA Team
+  {name:"Mariana Oshika",role:"BFS & FinTech Leader",tag:"leader",color:"#000050",login:"marianaoshika",group:"ta"},
+  {name:"Amanda Gonçalves",role:"Talent Attracting",tag:"focal",color:"#FA5A50",login:"amanda.goncalves",group:"ta"},
+  {name:"Julia Rocha",role:"Talent Attracting",tag:"focal",color:"#D94A41",login:"jrocha",group:"ta"},
+  // Business Partners
+  {name:"Vanessa",role:"Business Partner",tag:"bp",color:"#8CB3D9",login:"vanessa",group:"bp"},
+  {name:"Renata",role:"Business Partner",tag:"bp",color:"#6B8FB3",login:"renata",group:"bp"},
+  {name:"Lenita",role:"Business Partner",tag:"bp",color:"#242459",login:"lenita",group:"bp"},
+  // Market Builders & Strategic Shapers
+  {name:"Mike",role:"Market Builder & Strategic Shaper",tag:"mb",color:"#FA5A50",group:"mb"},
+  {name:"Robn",role:"Market Builder & Strategic Shaper",tag:"mb",color:"#D94A41",group:"mb"},
+  {name:"Garcia",role:"Market Builder & Strategic Shaper",tag:"mb",color:"#A63832",group:"mb"},
+  {name:"Dawn",role:"Market Builder & Strategic Shaper",tag:"mb",color:"#FA8982",group:"mb"},
+  {name:"Jaeson Shaper",role:"Strategic Shaper",tag:"mb",color:"#690037",group:"mb"},
+  // Tech Catalysts
+  {name:"Ruela",role:"Tech Catalyst",tag:"tc",color:"#242459",group:"tc"},
+  {name:"Sorin",role:"Tech Catalyst",tag:"tc",color:"#393973",group:"tc"},
+  // Growth Operators
+  {name:"Fabi",role:"Growth Operator",tag:"go",color:"#8CB3D9",group:"go"},
+  {name:"JP",role:"Growth Operator",tag:"go",color:"#6B8FB3",group:"go"},
+  {name:"Julio",role:"Growth Operator",tag:"go",color:"#B4DCFA",group:"go"},
+];
+
+const KPIS = [
+  {icon:"⏱",color:"#FAB9FF",tc:"#690037",name:"Lead Time",desc:"Time from req opening to accepted offer. Target to be defined with leadership.",wip:true},
+  {icon:"📅",color:"#B4DCFA",tc:"#000050",name:"Time to Fill",desc:"Days between opening and actual start date. Includes financial impact analysis (gain/loss per day of delay).",wip:true},
+  {icon:"🚫",color:"#FA5A50",tc:"#ffffff",name:"Canceled Positions",desc:"Cancellation volume with root-cause analysis (strategy, budget, overestimated demand). Goal: reduce avoidable cancellations.",wip:true},
+  {icon:"👥",color:"#B4DCFA",tc:"#000050",name:"Internal vs External",desc:"Ratio of positions filled via internal mobility versus external hiring. Target to calibrate per client.",wip:true},
+  {icon:"🌈",color:"#FAB9FF",tc:"#690037",name:"Diversity",desc:"% of affirmative positions. Female profiles presented per opening. Representation in hires.",wip:true},
+  {icon:"✅",color:"#000050",tc:"#ffffff",name:"Offer Acceptance Rate",desc:"% of offers extended that result in acceptance. Measures alignment on compensation expectations and cultural fit.",wip:true},
+];
+
+let positions = [];
+let allPositionsOpen = false;
+
+loadData(EMBEDDED_DATA, 'snapshot 17/12/2026');
+
+function loadData(rows, source) {
+  positions = rows;
+  const now = new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  document.getElementById('last-updated-mini').textContent = now;
+  renderAll(source);
+}
+
+function renderAll(source) {
+  renderHero();
+  renderInProgress(source);
+  renderClients();
+  renderPeople();
+  renderKPIs();
+}
+
+// ════════════════════════════════════
+// HERO
+// ════════════════════════════════════
+function renderHero() {
+  const open = positions.filter(r=>r.status==='Open').length;
+  const closed = positions.filter(r=>r.status==='Closed').length;
+  const canceled = positions.filter(r=>r.status==='Canceled').length;
+  const clients = [...new Set(positions.map(r=>r.client))].filter(Boolean).length;
+  document.getElementById('hero-stats').innerHTML = `
+    <div class="hero-stat"><div class="n green">${open}</div><div class="lbl">Abertas agora</div></div>
+    <div class="hero-stat"><div class="n blue">${closed}</div><div class="lbl">Fechadas</div></div>
+    <div class="hero-stat"><div class="n gray">${canceled}</div><div class="lbl">Canceladas</div></div>
+    <div class="hero-stat"><div class="n amber">${positions.length}</div><div class="lbl">Total histórico</div></div>
+    <div class="hero-stat"><div class="n" style="color:#a78bfa">${clients}</div><div class="lbl">Clientes com vagas</div></div>`;
+}
+
+// ════════════════════════════════════
+// IN PROGRESS WIDGET
+// ════════════════════════════════════
+function renderInProgress(source) {
+  const open = positions.filter(r=>r.status==='Open');
+  const inProgress = open.filter(r=>r.hasFunnel==='Yes').length;
+  const onHold = positions.filter(r=>r.status==='On Hold').length;
+  const pending = open.filter(r=>r.hasFunnel!=='Yes').length;
+
+  const now = new Date();
+  const thisYear = now.getFullYear();
+  const thisMonth = now.getMonth();
+  const lastMonth = thisMonth === 0 ? 11 : thisMonth - 1;
+  const lastMonthYear = thisMonth === 0 ? thisYear - 1 : thisYear;
+
+  function parseDatePt(s) {
+    if(!s) return null;
+    const p = s.split('/');
+    return p.length===3 ? new Date(+p[2],+p[1]-1,+p[0]) : null;
+  }
+
+  const closedYear = positions.filter(r=>{
+    const d=parseDatePt(r.closedDate||r.createdDate);
+    return r.status==='Closed'&&d&&d.getFullYear()===thisYear;
+  }).length;
+  const closedThisMonth = positions.filter(r=>{
+    const d=parseDatePt(r.closedDate);
+    return r.status==='Closed'&&d&&d.getFullYear()===thisYear&&d.getMonth()===thisMonth;
+  }).length;
+  const closedLastMonth = positions.filter(r=>{
+    const d=parseDatePt(r.closedDate);
+    return r.status==='Closed'&&d&&d.getFullYear()===lastMonthYear&&d.getMonth()===lastMonth;
+  }).length;
+
+  document.getElementById('widget-open').innerHTML = `
+    <div class="w-metric"><div class="lbl">Open positions</div><div class="val green">${open.length}</div></div>
+    <div class="w-metric"><div class="lbl">In Progress</div><div class="val blue">${inProgress}</div></div>
+    <div class="w-metric"><div class="lbl">On Hold</div><div class="val amber">${onHold}</div></div>
+    <div class="w-metric"><div class="lbl">Pending</div><div class="val gray">${pending}</div></div>`;
+  document.getElementById('widget-closed').innerHTML = `
+    <div class="w-metric"><div class="lbl">Closed this year</div><div class="val blue">${closedYear}</div></div>
+    <div class="w-metric"><div class="lbl">Closed this month</div><div class="val">${closedThisMonth}</div></div>
+    <div class="w-metric"><div class="lbl">Closed last month</div><div class="val gray">${closedLastMonth}</div></div>`;
+  document.getElementById('widget-footer-text').textContent = `Source: ${source||'Loaded CSV'} · ${new Date().toLocaleDateString('en-US')}`;
+}
+
+// ════════════════════════════════════
+// CLIENTS
+// ════════════════════════════════════
+function renderClients() {
+  const grid = document.getElementById('clients-grid');
+  grid.innerHTML = ALL_CLIENTS_META.map(meta => {
+    const client = meta.name;
+    const rows = positions.filter(r=>r.client===client);
+    const open = rows.filter(r=>r.status==='Open').length;
+    const closed = rows.filter(r=>r.status==='Closed').length;
+    const canceled = rows.filter(r=>r.status==='Canceled').length;
+    const total = rows.length;
+    const color = CLIENT_COLORS[client] || '#334155';
+    const initials = client.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+    const domain = CLIENT_DOMAINS[client];
+
+    const logoHtml = domain
+      ? `<div class="client-logo-wrap"><img src="https://logo.clearbit.com/${domain}" onerror="this.parentNode.outerHTML='<div class=&quot;client-logo-initials&quot; style=&quot;background:${color}&quot;>${initials}</div>'" alt="${client} logo"></div>`
+      : `<div class="client-logo-initials" style="background:${color}">${initials}</div>`;
+
+    const badges = `
+      ${open>0?`<span class="client-open-badge">${open} open</span>`:''}
+      ${closed>0?`<span class="client-closed-badge">${closed} closed</span>`:''}
+      ${canceled>0?`<span class="client-canceled-badge">${canceled} canceled</span>`:''}`;
+
+    if(total===0) return `<div class="client-card no-data">
+      ${logoHtml}
+      <h3>${client}</h3>
+      <p class="client-no-vagas">No positions on record</p>
+    </div>`;
+
+    return `<div class="client-card" onclick="openClientModal('${client.replace(/'/g,"\\'")}')">
+      ${logoHtml}
+      <h3>${client}</h3>
+      <div style="font-size:.72rem;color:var(--muted)">${total} vaga${total!==1?'s':''} no histórico</div>
+      <div class="client-status-row">${badges}</div>
+      <span class="client-arrow">→</span>
+    </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════
+// PEOPLE
+// ════════════════════════════════════
+function personCard(p) {
+  const initials = p.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  const color = p.color || '#000050';
+  const isLeader = p.tag === 'leader';
+  const tagLabels = {leader:'TA Leader',focal:'Talent Attracting',bp:'Business Partner',exec:'SVP',mb:'Market Builder',tc:'Tech Catalyst',go:'Growth Operator',lead:'Team'};
+  const tagLabel = tagLabels[p.tag] || 'Team';
+  return `<div class="person-card" style="${isLeader?'border-color:'+color+';border-width:2px;background:#F5F5FA':''}">
+    <div class="person-avatar" style="background:${color};width:${isLeader?'64px':'52px'};height:${isLeader?'64px':'52px'};font-size:${isLeader?'1.3rem':'1.1rem'}">${initials}</div>
+    <div class="person-name" style="${isLeader?'font-size:.95rem':''}">${p.login?'@'+p.login:p.name}</div>
+    <div class="person-role">${p.role}</div>
+    <span class="person-tag ${p.tag||'lead'}">${tagLabel}</span>
+  </div>`;
+}
+
+function renderPeople() {
+  const grid = document.getElementById('people-grid');
+
+  function execCard(e) {
+    const initials = e.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+    return `<div class="person-card" style="border-color:${e.color};border-width:1.5px">
+      <div class="person-avatar" style="background:${e.color};width:52px;height:52px;font-size:1.1rem">${initials}</div>
+      <div class="person-name">${e.name}</div>
+      <div class="person-role" style="font-size:.7rem;line-height:1.4">${e.role}</div>
+      <span class="person-tag exec">SVP</span>
+    </div>`;
+  }
+
+  function groupBlock(label, group, extraTag) {
+    const members = PEOPLE.filter(p=>p.group===group);
+    return `<div class="people-section-label">${label}</div>
+    <div class="people-grid" style="margin-bottom:4px">${members.map(personCard).join('')}</div>`;
+  }
+
+  const execBlock = `<div class="people-section-label">Executive Leadership</div>
+  <div class="people-grid" style="margin-bottom:4px">${EXECUTIVES.map(execCard).join('')}</div>`;
+
+  grid.innerHTML = execBlock
+    + groupBlock('Talent Attracting', 'ta')
+    + groupBlock('Business Partners', 'bp')
+    + groupBlock('Market Builders &amp; Strategic Shapers', 'mb')
+    + groupBlock('Tech Catalysts', 'tc')
+    + groupBlock('Growth Operators', 'go');
+}
+
+// ════════════════════════════════════
+// KPIs
+// ════════════════════════════════════
+function renderKPIs() {
+  document.getElementById('kpis-grid').innerHTML = KPIS.map(k => `
+    <div class="kpi-tile">
+      <div class="kpi-icon" style="background:${k.color};color:${k.tc}">${k.icon}</div>
+      <div class="kpi-name">${k.name}</div>
+      <div class="kpi-desc">${k.desc}</div>
+      ${k.wip?'<div class="kpi-wip">📐 Target TBD — being structured</div>':''}
+    </div>`).join('');
+}
+
+// ════════════════════════════════════
+// MODALS
+// ════════════════════════════════════
+function openClientModal(client) {
+  const rows = positions.filter(r=>r.client===client);
+  const open = rows.filter(r=>r.status==='Open');
+  const closed = rows.filter(r=>r.status==='Closed');
+  const canceled = rows.filter(r=>r.status==='Canceled');
+  const color = CLIENT_COLORS[client]||'#334155';
+  const initials = client.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  const domain = CLIENT_DOMAINS[client];
+
+  const logoHtml = domain
+    ? `<img src="https://logo.clearbit.com/${domain}" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt="${client}" style="width:100%;height:100%;object-fit:contain"><div style="display:none;width:44px;height:44px;border-radius:10px;background:${color};align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff">${initials}</div>`
+    : `<div style="width:44px;height:44px;border-radius:10px;background:${color};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff">${initials}</div>`;
+
+  document.getElementById('modal-client-header').innerHTML = `
+    <div class="modal-logo" style="background:var(--bg2)">${logoHtml}</div>
+    <div class="modal-title">
+      <h2>${client}</h2>
+      <p>${rows.length} vaga${rows.length!==1?'s':''} no histórico</p>
+    </div>
+    <button class="modal-close" onclick="closeClientModal()">✕</button>`;
+
+  const rcrs = [...new Set(rows.map(r=>r.recruiter).filter(Boolean))];
+  const tableRows = rows.map(r=>`<tr>
+    <td style="font-family:monospace;font-size:.72rem;color:var(--muted)">${r.req||'—'}</td>
+    <td style="max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${(r.name||'').replace(/"/g,'')}">${r.name||'—'}</td>
+    <td><span class="badge ${r.status}">${r.status}</span></td>
+    <td style="font-size:.75rem">${(r.seniority||'').replace(/^\d\s*-\s*/,'')||'—'}</td>
+    <td style="font-size:.75rem;color:var(--muted)">${r.createdDate||'—'}</td>
+    <td style="text-align:center;font-weight:600;font-size:.78rem;color:${parseInt(r.aging)>60?'#FA5A50':parseInt(r.aging)>30?'#690037':'#000050'}">${r.aging||'—'}</td>
+  </tr>`).join('');
+
+  document.getElementById('modal-client-body').innerHTML = `
+    <div class="modal-stats">
+      <div class="modal-stat"><div class="n" style="color:var(--green)">${open.length}</div><div class="l">Abertas agora</div></div>
+      <div class="modal-stat"><div class="n" style="color:var(--blue)">${closed.length}</div><div class="l">Fechadas</div></div>
+      <div class="modal-stat"><div class="n" style="color:var(--gray)">${canceled.length}</div><div class="l">Canceladas</div></div>
+      <div class="modal-stat"><div class="n">${rcrs.length}</div><div class="l">Recruiter${rcrs.length!==1?'s':''}</div></div>
+    </div>
+    ${open.length>0?`<div class="modal-vagas-title" style="color:var(--green)">Currently Open Positions</div>
+    <div style="margin-bottom:16px">${open.map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);gap:8px">
+      <div><div style="font-size:.82rem;font-weight:600;color:var(--navy)">${r.name}</div><div style="font-size:.72rem;color:var(--muted)">Req ${r.req||'—'} · ${r.recruiter||'—'}</div></div>
+      <span style="font-size:.72rem;font-weight:600;padding:3px 8px;background:#B4DCFA;color:#000050;border-radius:20px;white-space:nowrap">D+${r.aging||'—'}</span>
+    </div>`).join('')}</div>`:''}
+    <div class="modal-vagas-title">Full History</div>
+    <table class="modal-table"><thead><tr>
+      <th>Req</th><th>Vaga</th><th>Status</th><th>Seniority</th><th>Abertura</th><th>Aging</th>
+    </tr></thead><tbody>${tableRows}</tbody></table>`;
+
+  document.getElementById('modal-client').classList.add('open');
+}
+function closeClientModal(e) {
+  if(!e||e.target===document.getElementById('modal-client'))
+    document.getElementById('modal-client').classList.remove('open');
+}
+
+function openAllPositions() {
+  const sel = document.getElementById('ma-client');
+  if(sel.options.length<=1) {
+    const clients = [...new Set(positions.map(r=>r.client))].filter(Boolean).sort();
+    sel.innerHTML = '<option value="">Todos clientes</option>' + clients.map(c=>`<option value="${c}">${c}</option>`).join('');
+  }
+  filterAll();
+  document.getElementById('modal-all').classList.add('open');
+}
+function closeAllPositions(e) {
+  if(!e||e.target===document.getElementById('modal-all'))
+    document.getElementById('modal-all').classList.remove('open');
+}
+function filterAll() {
+  const cl = document.getElementById('ma-client').value;
+  const st = document.getElementById('ma-status').value;
+  const rows = positions.filter(r=>(cl?r.client===cl:true)&&(st?r.status===st:true));
+  document.getElementById('modal-all-count').textContent = rows.length+' vaga'+(rows.length!==1?'s':'');
+  document.getElementById('modal-all-tbody').innerHTML = rows.map(r=>`<tr>
+    <td style="font-family:monospace;font-size:.72rem;color:var(--muted)">${r.req||'—'}</td>
+    <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${(r.name||'').replace(/"/g,'')}">${r.name||'—'}</td>
+    <td style="font-weight:600;font-size:.8rem;color:var(--navy)">${r.client}</td>
+    <td><span class="badge ${r.status}">${r.status}</span></td>
+    <td style="font-size:.78rem">${r.role||'—'}</td>
+    <td style="font-size:.75rem;color:var(--muted)">${(r.recruiter||'—').split(' ').slice(0,2).join(' ')}</td>
+    <td style="font-size:.75rem;color:var(--muted)">${r.createdDate||'—'}</td>
+    <td style="text-align:center;font-weight:600;font-size:.78rem;color:${parseInt(r.aging)>60?'#FA5A50':parseInt(r.aging)>30?'#690037':'#000050'}">${r.aging||'—'}</td>
+  </tr>`).join('');
+}
+
+// ════════════════════════════════════
+// SCROLL
+// ════════════════════════════════════
+function scrollTo(id) {
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('.nav-link').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+// ════════════════════════════════════
+// CSV UPLOAD
+// ════════════════════════════════════
+function handleCSV(input) {
+  const file = input.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try { const rows = parseCSV(e.target.result); loadData(rows, 'arquivo: '+file.name); input.value=''; }
+    catch(err) { alert('Erro: '+err.message); }
+  };
+  reader.readAsText(file,'UTF-8');
+}
+function parseCSV(text) {
+  let i=0,n=text.length;
+  function field(){
+    if(i>=n)return'';
+    if(text[i]==='"'){i++;let v='';while(i<n){if(text[i]==='"'&&text[i+1]==='"'){v+='"';i+=2;}else if(text[i]==='"'){i++;break;}else v+=text[i++];}return v;}
+    else{let v='';while(i<n&&text[i]!==','&&text[i]!=='\r'&&text[i]!=='\n')v+=text[i++];return v;}
+  }
+  function row(){const f=[];while(i<n&&text[i]!=='\r'&&text[i]!=='\n'){f.push(field());if(i<n&&text[i]===',')i++;}if(i<n&&text[i]==='\r')i++;if(i<n&&text[i]==='\n')i++;return f;}
+  const headers=row();const ci={};headers.forEach((h,idx)=>ci[h.trim()]=idx);
+  const TARGET=new Set(ALL_CLIENTS_META.map(c=>c.name));
+  const get=(r,k)=>(r[ci[k]]||'').trim();
+  const norm=s=>s?s.charAt(0).toUpperCase()+s.slice(1).toLowerCase():'';
+  const rows=[];
+  while(i<n){if(text[i]==='\r'||text[i]==='\n'){i++;continue;}const r=row();if(r.every(c=>!c))continue;
+    const client=get(r,'Client');if(!TARGET.has(client))continue;
+    rows.push({req:get(r,'Req'),name:get(r,'Requisition Name'),client,alliance:get(r,'Alliance'),
+      status:norm(get(r,'Status')),role:get(r,'Role'),technologies:get(r,'Technologies'),
+      seniority:get(r,'Position Map'),recruiter:get(r,'Recruiter'),createdDate:get(r,'Created Date'),
+      closedDate:get(r,'Closed Date'),startDate:get(r,'Start Date'),aging:get(r,'Aging'),
+      reason:get(r,'Reason'),location:get(r,'Position Location'),type:get(r,'Type'),
+      affirmative:get(r,'LATAM only - É vaga afirmativa?'),
+      womenProfiles:get(r,'LATAM only - Quantos perfis de mulheres foram apresentados para essa vaga?'),
+      hasFunnel:get(r,'Tem candidato no funil?'),hasFinalInterview:get(r,'Tem candidato em entrevista em etapa final?'),
+      blockCategory:get(r,'Block Category'),ttfBD:get(r,'Time to Fill Start (BD)'),remainingDays:get(r,'Remaining Days')});
+  }
+  if(!rows.length)throw new Error('Nenhuma vaga dos 18 clientes encontrada.');
+  return rows;
+}
+</script>
+</body>
+</html>
